@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Calcolatrice Flask</title>
+  <style>
+    :root {
+      font-family: Arial, sans-serif;
+      color: #1f2937;
+      background: #eef2ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .contenitore {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .scheda {
+      background: white;
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 12px 30px rgba(31, 41, 55, 0.12);
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #3730a3;
+      text-align: center;
+    }
+
+    .griglia {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input, select, button {
+      width: 100%;
+      border: 1px solid #c7d2fe;
+      border-radius: 9px;
+      padding: 11px 12px;
+      font-size: 1rem;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid #818cf8;
+    }
+
+    button {
+      border: 0;
+      background: #4f46e5;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #3730a3;
+    }
+
+    .pulsante-calcola {
+      margin-top: 22px;
+    }
+
+    .errore, .risultato {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border-radius: 10px;
+    }
+
+    .errore {
+      color: #991b1b;
+      background: #fee2e2;
+    }
+
+    .risultato {
+      color: #166534;
+      background: #dcfce7;
+      text-align: center;
+    }
+
+    .intestazione-storico {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 30px;
+      border-bottom: 2px solid #e0e7ff;
+    }
+
+    .intestazione-storico h2 {
+      margin-bottom: 10px;
+    }
+
+    .pulsante-svuota {
+      width: auto;
+      padding: 8px 12px;
+      background: #dc2626;
+    }
+
+    .pulsante-svuota:hover {
+      background: #991b1b;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      background: #f5f3ff;
+    }
+
+    @media (max-width: 560px) {
+      .scheda {
+        padding: 22px;
+      }
+
+      .griglia {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="contenitore">
+    <section class="scheda">
+      <h1>Calcolatrice</h1>
+
+      <form method="POST">
+        <div class="griglia">
+          <div class="campo">
+            <label for="n1">Primo numero</label>
+            <input type="number" id="n1" name="n1" required>
+          </div>
+
+          <div class="campo">
+            <label for="n2">Secondo numero</label>
+            <input type="number" id="n2" name="n2" required>
+          </div>
+
+          <div class="campo">
+            <label for="operazione">Operazione</label>
+            <select id="operazione" name="operazione">
+              <option value="somma">Somma</option>
+              <option value="sottrazione">Sottrazione</option>
+              <option value="moltiplicazione">Moltiplicazione</option>
+              <option value="divisione">Divisione</option>
+              <option value="resto">Resto</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="pulsante-calcola" type="submit">Calcola</button>
+      </form>
+
+      {% if errore %}
+        <div class="errore"><strong>Errore:</strong> {{ errore }}</div>
+      {% endif %}
+
+      {% if risultato is not none %}
+        <div class="risultato"><strong>Risultato:</strong> {{ risultato }}</div>
+      {% endif %}
+
+      <div class="intestazione-storico">
+        <h2>Storico</h2>
+        {% if storico %}
+          <form method="POST" action="{{ url_for('svuota_storico') }}">
+            <button class="pulsante-svuota" type="submit">Svuota storico</button>
+          </form>
+        {% endif %}
+      </div>
+
+      {% if storico %}
+        <ul>
+          {% for voce in storico %}
+            <li>{{ voce }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>Nessuna operazione effettuata.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>
