@@ -1,0 +1,16 @@
+# Cache di Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambienti virtuali
+.venv/
+venv/
+env/
+
+# File di sistema (macOS e Windows)
+.DS_Store
+Thumbs.db
+
+# Impostazioni locali di VS Code (opzionale)
+.vscode/
